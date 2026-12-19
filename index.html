@@ -5,25 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ccircle fill=%27%234bbff4%27 cx=%2750%27 cy=%2750%27 r=%2742%27/%3E%3C/svg%3E">
-<title>SecRandom · 全屏动效预览</title>
+<title>SecRandom · 动画包示例</title>
 <style>
 * { box-sizing: border-box }
 :root { font-family: 'Segoe UI', 'Microsoft YaHei UI', 'PingFang SC', sans-serif; color: white; background: #060d24 }
 body { margin: 0; overflow: hidden; --ui: white; --panel: #0e1529b8; --accent: #252e50; --line: #ffffff28 }
 body[data-theme=aurora] { --panel: #041f32c4; --accent: #063442 }
-body[data-theme=gilded] { --panel: #26101bba; --accent: #671f2e }
-body[data-theme=ink] { --ui: #182e2b; --panel: #fffff0a8; --accent: #223e39; --line: #2a3e3928 }
 canvas { position: fixed; inset: 0; width: 100%; height: 100%; outline: none }
 button { border: 0; font: inherit; background: none; color: inherit; cursor: pointer; display: inline-flex; gap: 8px; align-items: center; justify-content: center; border-radius: 11px; white-space: nowrap; height: 42px; padding: 0 15px; transition: background .2s, transform .18s; -webkit-tap-highlight-color: transparent }
 button:hover { background: #80808032 }
 button:active { transform: scale(.96) }
 button:focus-visible { outline: solid 2px #629cf0; outline-offset: 3px }
 button[aria-pressed=true] { background: #ffffff26; color: #fff }
-[data-theme=ink] button[aria-pressed=true] { background: #273e391c; color: #102e30 }
 svg { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round }
 header, footer { position: fixed; left: 0; right: 0; display: flex; align-items: center; transition: opacity .28s; color: var(--ui); font-size: 15px }
 header { top: 0; justify-content: space-between; padding: clamp(16px, 3.7vh, 40px) 3.1vw }
-.brand, .tools, .glass, .group { display: flex; align-items: center }
+.brand, .tools, .glass { display: flex; align-items: center }
 .brand { gap: 12px; font-size: 14px; letter-spacing: .045em }
 strong { font-size: 21px; font-weight: 650; letter-spacing: -.035em }
 .brand img { width: 33px; height: 33px; border-radius: 9px }
@@ -34,15 +31,8 @@ strong { font-size: 21px; font-weight: 650; letter-spacing: -.035em }
 .tools .icon { width: 48px; height: 48px; padding: 0; justify-content: center }
 footer { bottom: max(4.6vh, 24px); justify-content: center; flex-direction: column; gap: 14px }
 footer small { color: white; text-shadow: 0 1px 4px #02040f88; opacity: .8; font-size: 13px; letter-spacing: .07em }
-[data-theme=ink] footer small { color: #0e2926; text-shadow: 0 1px 4px #fff }
 .dock { padding: 8px; gap: 10px; border-radius: 21px }
-.group { gap: 3px }
-.group button { height: 48px; border-radius: 14px; padding: 0 18px }
-.group svg { width: 23px; height: 23px }
-.dock::before { content: ''; height: 28px; width: 1px; display: block; order: 1; background: var(--line) }
 #play { order: 2; background: #fff; color: var(--accent); font-weight: 600; border-radius: 14px; height: 48px; min-width: 140px; padding: 0 20px }
-[data-theme=gilded] #play { background: #ffe3a8 }
-[data-theme=ink] #play { background: #173735; color: #fff9e9 }
 #play:hover { transform: translateY(-1px); box-shadow: 0 1px 17px #ffffff26 }
 #play:disabled { cursor: default; opacity: .8 }
 [hidden] { display: none }
@@ -57,18 +47,14 @@ footer small { color: white; text-shadow: 0 1px 4px #02040f88; opacity: .8; font
     .tools { gap: 5px }
     .tools button { padding: 0 9px; height: 32px; font-size: 13px }
     .tools .icon { height: 44px; width: 44px }
-    .dock::before, footer small { display: none }
+    footer small { display: none }
     .dock { gap: 6px; padding: 5px }
-    .group { gap: 0 }
-    .group button, #play { padding: 0 11px; min-width: auto; font-size: 13px; gap: 6px; height: 44px }
-    .group svg { display: none }
+    #play { min-width: 144px; height: 42px; font-size: 14px }
     #play svg { width: 16px }
     footer { bottom: max(18px, env(safe-area-inset-bottom)) }
 }
 @media (max-width: 460px) {
     .dock { flex-wrap: wrap; justify-content: center; max-width: 96vw }
-    .dock .group { width: 100%; justify-content: space-evenly; flex-wrap: wrap }
-    .dock .group button { padding: 0 7px }
     #play { width: 100% }
 }
 @media (max-width: 390px) { strong { display: none } }
@@ -76,10 +62,10 @@ footer small { color: white; text-shadow: 0 1px 4px #02040f88; opacity: .8; font
 @media (prefers-reduced-motion: reduce) { * { transition: none !important } }
 </style>
 </head>
-<body>
+<body data-theme="aurora">
 <canvas aria-label="全屏通知动画" id="stage"></canvas>
 <header>
-    <div class="brand"><img src="preview/AppLogo.png" alt=""><strong>SecRandom</strong><span>全屏动效预览</span></div>
+    <div class="brand"><img src="preview/AppLogo.png" alt=""><strong>SecRandom</strong><span>动画包示例</span></div>
     <div class="tools">
         <div class="glass" role="group" aria-label="示例人数">
             <button data-count="1" aria-pressed="true">单人</button>
@@ -93,44 +79,31 @@ footer small { color: white; text-shadow: 0 1px 4px #02040f88; opacity: .8; font
     </div>
 </header>
 <footer>
-    <small>示例名单　·　← → 切换主题　·　空格播放</small>
+    <small>极光雪夜　·　示例名单　·　空格播放</small>
     <div class="glass dock">
-        <div class="group" role="group" aria-label="主题">
-            <button data-id="aurora" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="m2 19 6-10 4 6 3-5 7 9H2Zm1-12C10 8 12 1 21 4m-9 1v3m5-5v4"/></svg>极光雪夜</button>
-            <button data-id="orbit" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.8"/><ellipse cx="12" cy="12" rx="11" ry="3.5" transform="rotate(-31 12 12)"/><path d="M5 3v3m-1.5-1.5h3"/></svg>星轨点名</button>
-            <button data-id="gilded" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="13" height="17" rx="2.6"/><path d="m5 6-2 .5q-2 .5-1 3l2.8 10.2q.4 1.6 2 1.3m7.7-13.6 3 4-3 4-3-4z"/></svg>金箔翻牌</button>
-            <button data-id="ink" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m1 18 7-12 7 12H1zm11-6 3-4 8 10h-5M6 10l2 1 2-1"/><circle cx="18.5" cy="4.5" r="1.8"/></svg>云山墨卷</button>
-        </div>
         <button id="play"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 5Q6 3 8 4L20 11Q21 12 20 13L8 20Q6 21 6 19Z"/></svg><span>揭晓结果</span></button>
     </div>
 </footer>
 <output id="readout" aria-live="polite"></output>
 <script src="preview/stage.js"></script>
 <script src="example/aurora.js"></script>
-<script src="preview/builtin/orbit.js"></script>
-<script src="preview/builtin/gilded.js"></script>
-<script src="preview/builtin/ink.js"></script>
 <script>
 'use strict';
 const pool = '叶星河 方晓 陈景安 杨牧 周知远 李欣然 林初夏 许乐 张雨桐 沈书言 程予安 吴越 蓝云帆 郑一诺 袁望舒 徐可 孙茉 季闻溪 白清越 唐昭 何小满 刘思齐 宋佳宁 夏天 秦若水 温以辰 罗新月 黄悦 王子涵 顾南风 石竹 郭青禾 韩宇 田安然 林墨 杜雨珊'.split(' ');
 const winners = ['林初夏', '周知远', '许乐', '唐昭', '陈景安', '郭青禾', '杨牧', '沈书言', '白清越', '季闻溪', '温以辰', '顾南风'];
 const canvas = document.querySelector('canvas'), play = document.querySelector('#play');
 const full = document.querySelector('#full'), readout = document.querySelector('#readout');
-const themes = [...document.querySelectorAll('[data-id]')];
 const counts = [...document.querySelectorAll('[data-count]')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-let theme = 0, count = 1, current, replay = false, timeout;
+let count = 1, current, replay = false, timeout;
 function reset() {
     current?.dispose();
-    const id = themes[theme].dataset.id;
-    document.body.dataset.theme = id;
-    themes.forEach((button, i) => button.setAttribute('aria-pressed', String(i === theme)));
     counts.forEach(button => button.setAttribute('aria-pressed', String(+button.dataset.count === count)));
-    current = SecRandomThemes.mount(canvas, id, {pool, label: '入选', reducedMotion: reduced.matches});
+    current = SecRandomThemes.mount(canvas, 'aurora', {pool, label: '入选', reducedMotion: reduced.matches});
     replay = false;
     play.disabled = false;
     play.lastElementChild.textContent = '揭晓结果';
-    readout.textContent = themes[theme].textContent + '，' + count + ' 人示例';
+    readout.textContent = '极光雪夜，' + count + ' 人示例';
 }
 async function reveal() {
     if (play.disabled) return;
@@ -175,12 +148,7 @@ document.onkeydown = event => {
         event.preventDefault();
         reveal();
     }
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-        theme = (theme + (event.key === 'ArrowLeft' ? -1 : 1) + themes.length) % themes.length;
-        reset();
-    }
 };
-themes.forEach((button, i) => button.onclick = () => { theme = i; reset(); });
 counts.forEach(button => button.onclick = () => { count = +button.dataset.count; reset(); });
 play.onclick = reveal;
 canvas.onclick = reveal;
